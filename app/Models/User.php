@@ -7,11 +7,12 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable,HasApiTokens;
 
     /**
      * The attributes that are mass assignable.
@@ -50,6 +51,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+     public function books(){
+        return $this->belongstomany(Book::class,'users_books');
+    }
+    public function loans(){
+        return $this->hasmany(Loan::class);
     public function Books(){
         return $this->belongsToMany(Book::class,"books_users","user_id","book_id");
     }
