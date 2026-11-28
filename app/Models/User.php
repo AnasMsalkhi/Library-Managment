@@ -20,7 +20,7 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'Full_Name',
+        'name',
         'email',
         'password',
         'phone',
@@ -56,5 +56,10 @@ class User extends Authenticatable
     }
     public function loans(){
         return $this->hasmany(Loan::class);
+    public function Books(){
+        return $this->belongsToMany(Book::class,"books_users","user_id","book_id");
+    }
+      public function Booksloans(){
+        return $this->hasMany(Loan::class);
     }
 }

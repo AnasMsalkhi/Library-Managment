@@ -12,3 +12,8 @@ class Loan extends Model
         return $this->belongsto(User::class);
     }
 }
+    public function Users(){
+        return $this->belongsTo(User::class);    
+}
+
+}

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use App\Models\User;
 
@@ -31,4 +32,35 @@ class UserController extends Controller
       ],204);
 
 }
+use Illuminate\Support\Facades\Hash;
+
+class UserController extends Controller
+{
+    public function register(Request $request)
+    {
+        if ($request->role !== "admin") {
+            $request->validate([
+                "name" => "string|required|max:255|min:3",
+                "email" => "required|string|email|max:60|unique:users,email",
+                "phone" => "required|string|size:10|unique:users,phone",
+                "password" => "required|string|max:255|min:8|confirmed",
+                "role" => "required|in:users,admin,user",
+            ]);
+            $user = User::create([
+                "name" => $request->name,
+                "email" => $request->email,
+                "phone" => $request->phone,
+                "password" => Hash::make($request->password),
+                "role" => $request->role,
+            ]);
+            return response()->json([
+                "message" => "create succsessfully user",
+                "user" => $user,
+            ], 201);
+        } else {
+            return response()->json([
+                "message" => "sorry you cannt register try again",
+            ], 422);
+        }
+    }
 }
