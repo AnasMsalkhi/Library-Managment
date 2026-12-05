@@ -51,12 +51,10 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-     public function books(){
-        return $this->belongstomany(Book::class,'users_books');
-    }
     public function loans(){
         return $this->hasmany(Loan::class);
-    public function Books(){
+        }
+      public function Books(){
         return $this->belongsToMany(Book::class,"books_users","user_id","book_id");
     }
       public function Booksloans(){
