@@ -28,7 +28,7 @@ class StoreBookRequest extends FormRequest
             "category" => "required|in:scientific,cultural,sick",
             "author" => "required|string|max:255|min:3",
             "description" => "string|nullable",
-            "copies"=>"required|min:1|max:20|integer"
+            "quantity"=>"required|min:1|max:20|integer"
         ];
     }
 }

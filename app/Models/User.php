@@ -57,7 +57,5 @@ class User extends Authenticatable
       public function Books(){
         return $this->belongsToMany(Book::class,"books_users","user_id","book_id");
     }
-      public function Booksloans(){
-        return $this->hasMany(Loan::class);
-    }
+     
 }
