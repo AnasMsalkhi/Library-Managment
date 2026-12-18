@@ -12,4 +12,8 @@ class Book extends Model
     {
         return $this->belongsToMany(User::class, "books_users", "user_id", "book_id");
     }
+     public function order_item()
+    {
+        return $this->hasMany(Order_items::class);
+    }
 }

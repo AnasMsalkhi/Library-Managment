@@ -78,7 +78,7 @@ class UserController extends Controller
             if ($book->quantity < $item['quantity']) {
                 return response()->json(["message" => "sorry the ammount is not available"], 400);
             }
-
+            
             Loan::create([
                 'user_id'       => Auth::user()->id,
                 'book_id'       => $book->id,
