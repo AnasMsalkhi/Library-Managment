@@ -47,4 +47,15 @@ class OrderController extends Controller
 
         return response()->json(["message" => "succssefully create ordre"], 201);
     }
+    public function updateOrderStatus(Request $request){
+        $request->validate([
+            'id'=>'required|integer|exists:oreders,id',
+            'status'=>'required|in:preparing","sent","recived'
+        ]);
+        $order=Order::find($request->id);
+        $order->update($request->only('status'));
+        return response()->json([
+            'message'=>'update status suucessfuly'
+        ],201);
+    }
 }
