@@ -10,7 +10,7 @@ class Order extends Model
     protected $fillable = ["user_id", "status", "payment_status", "totalprice"];
     public function order_Items()
     {
-        return $this->hasMany(Order_items::class);
+        return $this->hasMany(Order_items::class,'oreder_id');
     }
      public function User()
     {

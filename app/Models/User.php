@@ -59,8 +59,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(Order::class);
     }
-     public function favoriets()
+    public function favoriets()
     {
-        return $this->belongsToMany(Book::class,'favoriets');
+        return $this->belongsToMany(Book::class, 'favoriets');
     }
 }
