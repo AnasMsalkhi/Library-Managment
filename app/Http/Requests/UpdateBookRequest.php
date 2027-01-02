@@ -26,10 +26,10 @@ class UpdateBookRequest extends FormRequest
 
             "name" => "sometimes|string|max:255|min:3|unique:books,name",
             "price" => "sometimes|integer",
-            "category" => "sometimes|in:scientific,cultural,sick",
+            "category" => "sometimes|in:religion,lifestyle,IT,horror,adventure",
             "author" => "sometimes|string|max:255|min:3",
-            "description" => "sometimes|text|nullable",
-            "copies" => "sometimes|min:1|max:20|integer"
+            "description" => "sometimes|string|nullable",
+            "quantity" => "sometimes|min:1|max:20|integer"
         ];
     }
 }

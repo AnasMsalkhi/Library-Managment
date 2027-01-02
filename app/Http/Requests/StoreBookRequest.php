@@ -25,7 +25,7 @@ class StoreBookRequest extends FormRequest
         return [
             "name" => "required|string|max:255|min:3",
             "price" => "required|integer",
-            "category" => "required|in:scientific,cultural,sick",
+            "category" => "required|in:religion,lifestyle,IT,horror,adventure",
             "author" => "required|string|max:255|min:3",
             "description" => "string|nullable",
             "quantity"=>"required|min:1|max:20|integer"

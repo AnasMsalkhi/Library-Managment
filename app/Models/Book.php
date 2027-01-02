@@ -16,4 +16,8 @@ class Book extends Model
     {
         return $this->hasMany(Order_items::class);
     }
+     public function favoriets()
+    {
+        return $this->belongsToMany(User::class,'favoriets');
+    }
 }

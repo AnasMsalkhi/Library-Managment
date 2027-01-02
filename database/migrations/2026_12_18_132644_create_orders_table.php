@@ -12,8 +12,8 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId("user_id");
-            $table->enum("status", ["preparing","sent","reciver"]);
-            $table->enum("payment_status", ["payment","nopayment"]);
+            $table->enum("status", ["preparing","sent","recived"]);
+            $table->enum("payment_status", ["paid","unpaid"]);
             $table->unsignedBigInteger("totalprice");
             $table->timestamps();
         });

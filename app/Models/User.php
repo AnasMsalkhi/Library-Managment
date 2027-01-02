@@ -12,7 +12,7 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable,HasApiTokens;
+    use HasFactory, Notifiable, HasApiTokens;
 
     /**
      * The attributes that are mass assignable.
@@ -27,7 +27,7 @@ class User extends Authenticatable
         'password',
         'role'
     ];
-    protected $table="users";
+    protected $table = "users";
 
     /**
      * The attributes that should be hidden for serialization.
@@ -47,17 +47,20 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
-    public function loans(){
-        return $this->hasmany(Loan::class);
-        }
-      public function Books(){
-        return $this->belongsToMany(Book::class,"books_users","user_id","book_id");
+
+    public function Books()
+    {
+        return $this->belongsToMany(Book::class, "books_users", "user_id", "book_id");
     }
-      public function Order(){
+    public function AllOrder()
+    {
         return $this->hasMany(Order::class);
+    }
+     public function favoriets()
+    {
+        return $this->belongsToMany(Book::class,'favoriets');
     }
 }

@@ -44,7 +44,57 @@ class OrderController extends Controller
                 "quantity" => $item["quantity"],
             ]);
         };
-
         return response()->json(["message" => "succssefully create ordre"], 201);
+    }
+    public function updateOrderStatus(Request $request, $id)
+    {
+        $request->validate([
+            'status' => 'required|in:preparing,sent,received',
+        ]);
+
+        $order = Order::with('order_Items')->find($id);
+        if (!$order) {
+            return response()->json(['message' => 'الطلبية غير موجودة'], 404);
+        }
+
+        $oldStatus = $order->status;
+        $newStatus = $request->status;
+
+        if ($oldStatus !== 'sent' && $newStatus === 'sent') {
+            foreach ($order->order_Items as $item) {
+                $book = Book::find($item->book_id);
+                if ($book) {
+                    $book->quantity = max(0, $book->quantity - $item->quantity);
+                    $book->save();
+                }
+            }
+        }
+
+        $order->status = $newStatus;
+        $order->save();
+
+        return response()->json([
+            'message' => "تم تحديث حالة الطلبية رقم {$order->id} بنجاح",
+            'order' => $order->load('order_Items'),
+        ]);
+    }
+    public function updatePaymentStatus(Request $request, $id)
+    {
+        $request->validate([
+            'payment_status' => 'required|in:unpaid,paid',
+        ]);
+
+        $order = Order::find($id);
+        if (!$order) {
+            return response()->json(['message' => 'الطلبية غير موجودة'], 404);
+        }
+
+        $order->payment_status = $request->payment_status;
+        $order->save();
+
+        return response()->json([
+            'message' => "تم تحديث حالة الدفع للطلبية رقم {$order->id} بنجاح",
+            'order' => $order,
+        ]);
     }
 }
