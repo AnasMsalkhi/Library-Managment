@@ -37,7 +37,7 @@ class OrderController extends Controller
         ]);
         foreach ($request->books as $item) {
             Order_items::create([
-                "order_id" => $order->id,
+                "oreder_id" => $order->id,
                 "return_date" => $item["return_date"],
                 "borrow_date" => now(),
                 "book_id" => $item["book_id"],
@@ -63,10 +63,17 @@ class OrderController extends Controller
         if ($oldStatus !== 'sent' && $newStatus === 'sent') {
             foreach ($order->order_Items as $item) {
                 $book = Book::find($item->book_id);
-                if ($book) {
-                    $book->quantity = max(0, $book->quantity - $item->quantity);
-                    $book->save();
+                if (!$book || $book->quantity < $item->quantity) {
+                    return response()->json([
+                        'message' => "الكمية غير كافية للكتاب رقم {$item->book_id}",
+                    ], 409);
                 }
+            }
+
+            foreach ($order->order_Items as $item) {
+                $book = Book::find($item->book_id);
+                $book->quantity -= $item->quantity;
+                $book->save();
             }
         }
 

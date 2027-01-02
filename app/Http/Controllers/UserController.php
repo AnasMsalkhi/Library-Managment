@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Book;
-use App\Models\Loan;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -60,38 +59,6 @@ class UserController extends Controller
         ], 201);
     }
 
-    //     public function loans(Request $request)
-    //     {
-    //         $request->validate([
-    //             'books' => "required|array|min:1",
-    //             'books.*.book_id' => "required|integer|exists:books,id|distinct",
-    //             'books.*.quantity' => "required|integer|min:1",
-    //             'books.*.return_date' => "required|date|after:today"
-    //         ]);
-    //         foreach ($request->books as $item) {
-    //             $book = Book::findOrFail($item['book_id']);
-    //             if (!$book) {
-    //                 return response()->json(["message" => "sorry the book is not founded in library"], 404);
-    //             }
-    //             if ($book->quantity < $item['quantity']) {
-    //                 return response()->json(["message" => "sorry the ammount is not available"], 400);
-    //             }
-
-    //             Loan::create([
-    //                 'user_id'       => Auth::user()->id,
-    //                 'book_id'       => $book->id,
-    //                 'quantity'       => $item['quantity'],
-    //                 'loan_date'      => now()->toDateString(),
-    //                 'return_date'    => $item['return_date'],
-    //                 'status'         => 'preparing',
-    //                 'payment_status' => 'unpaid',
-    //                 'price'          => $book->price,
-    //             ]);
-    //         }
-    //         return response()->json([
-    //             'message' => 'تم إرسال طلب الاستعارة بنجاح',
-    //         ], 201);
-    //     }
     public function myOrders(Request $request)
     {
         $userId = $request->user()->id;
@@ -115,28 +82,51 @@ class UserController extends Controller
     }
     public function Addtofavoriets(Request $request, $id)
     {
-        $book = Book::findOrFail($id);
-        Auth::user()->favoriets()->syncWithOutDetaching($book);
+        $book = Book::find($id);
+        if (!$book) {
+            return response()->json([
+                'message' => 'book not found',
+            ], 404);
+        }
+
+        $user = Auth::user();
+        $user->favoriets()->syncWithoutDetaching([$book->id]);
+
         return response()->json([
-            'message' => "success Added book to favoriets",
-            200
-        ]);
+            'message' => 'success Added book to favoriets',
+        ], 200);
     }
+
     public function removefromfavoriets(Request $request, $id)
     {
-        $book = Book::findOrFail($id);
-        Auth::user()->favoriets()->detach($book);
+        $book = Book::find($id);
+        if (!$book) {
+            return response()->json([
+                'message' => 'book not found',
+            ], 404);
+        }
+
+        $user = Auth::user();
+        $detached = $user->favoriets()->detach($book->id);
+
+        if ($detached === 0) {
+            return response()->json([
+                'message' => 'book is not in favoriets',
+            ], 400);
+        }
+
         return response()->json([
-            'message' => "success removed book to favoriets",
-            203
-        ]);
+            'message' => 'success removed book from favoriets',
+        ], 200);
     }
+
     public function getfavorietbook(Request $request)
     {
-        $books = Auth::user()->favoriets;
+        $user = Auth::user();
+        $books = $user->favoriets;
+
         return response()->json([
             'books' => $books,
-            200
-        ]);
+        ], 200);
     }
 }
